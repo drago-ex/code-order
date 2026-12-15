@@ -43,7 +43,7 @@ final class ClassMemberOrderVisitor extends NodeVisitorAbstract
 	public function leaveNode(Node $node): ?Node
 	{
 		$parentStack = array_slice($this->nodeStack, 0, -1);
-		$hasClassLikeParent = count(array_filter($parentStack, static fn(Node $parent): bool => $parent instanceof ClassLike)) > 0;
+		$hasClassLikeParent = array_filter($parentStack, static fn(Node $parent): bool => $parent instanceof ClassLike) !== [];
 		if ($node instanceof ClassLike && !$hasClassLikeParent) {
 			$this->collectPatches($node);
 		}

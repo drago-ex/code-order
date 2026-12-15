@@ -67,12 +67,6 @@ final class FormElementOrderVisitor extends NodeVisitorAbstract
 		'setValidationScope' => 50,
 	];
 
-	/** @var list<string> */
-	private array $controlMethods;
-
-	/** @var array<string, int> */
-	private array $methodOrder;
-
 	/** @var list<Node> */
 	private array $nodeStack = [];
 
@@ -80,17 +74,13 @@ final class FormElementOrderVisitor extends NodeVisitorAbstract
 	private array $patches = [];
 
 
-	/**
-	 * @param list<string> $controlMethods
-	 * @param array<string, int> $methodOrder
-	 */
 	public function __construct(
-		array $controlMethods,
-		array $methodOrder,
+		/** @var list<string> */
+		private array $controlMethods,
+		/** @var array<string, int> */
+		private array $methodOrder,
 		private string $source,
 	) {
-		$this->controlMethods = $controlMethods;
-		$this->methodOrder = $methodOrder;
 	}
 
 
